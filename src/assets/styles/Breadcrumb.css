@@ -1,0 +1,35 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #b55d86;
+  margin-bottom: 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.crumb {
+  color: #d73371;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.crumb:hover {
+  color: #ff4f9a;
+}
+
+.crumb-separator {
+  color: #d7a4bd;
+  margin: 0 2px;
+}
+
+.crumb.active {
+  color: #59233c;
+  font-weight: 700;
+}
+
+.crumb-wrapper {
+  display: flex;
+  align-items: center;
+}

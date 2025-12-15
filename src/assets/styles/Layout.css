@@ -1,0 +1,17 @@
+.layout {
+  display: flex;
+}
+
+.page-content {
+  margin-left: 220px; 
+  margin-top: 64px; 
+  padding: 1.8rem;
+  width: calc(100% - 220px);
+  min-height: calc(100vh - 64px);
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.layout.collapsed .page-content {
+  margin-left: 70px;
+  width: calc(100% - 70px);
+}

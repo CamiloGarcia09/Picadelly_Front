@@ -1,0 +1,92 @@
+.nav-bar {
+  height: 64px;
+  width: 100%;
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 170, 200, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-logo-icon {
+  font-size: 1.7rem;
+  filter: drop-shadow(0 4px 8px rgba(255, 80, 150, 0.35));
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-logo-name {
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: #ff3b80;
+}
+
+.nav-logo-tag {
+  font-size: 0.68rem;
+  color: #b7668d;
+  font-weight: 600;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #59233c;
+}
+
+.nav-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-user-email {
+    margin-top: 5px;
+  font-size: 0.78rem;
+  color: #9e8a96;
+}
+
+.nav-logout-icon {
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #c93c6d;
+  transition: 0.2s ease-in-out;
+}
+
+.nav-logout-icon:hover {
+  color: #ff0059;
+  transform: scale(1.1);
+}
+
+.nav-sep {
+  color: #c26a8d;
+  font-weight: 600;
+}
+
+.nav-user-role {
+  font-size: 0.85rem;
+  color: #d73371;
+  font-weight: 700;
+}

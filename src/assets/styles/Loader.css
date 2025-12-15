@@ -1,0 +1,25 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 200, 220, 0.30); 
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  pointer-events: none;
+}
+
+.loader-emoji {
+  font-size: 64px;
+  animation: strawberry-bounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 20px rgba(255, 70, 130, 0.4));
+}
+
+@keyframes strawberry-bounce {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.08) rotate(-8deg); }
+  60% { transform: scale(0.96) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}

@@ -1,0 +1,119 @@
+.inventario-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ff3b80;
+  margin-bottom: 1.5rem;
+}
+
+/* fila única */
+.inventario-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+/* card base */
+.inv-card {
+  background: #ffffffcc;
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(255, 80, 150, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.inv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(255, 80, 150, 0.25);
+}
+
+/* número */
+.inv-number {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+}
+
+/* texto */
+.inv-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9e8a96;
+  text-transform: uppercase;
+}
+
+/* variantes de color */
+.inv-ok {
+  border: 1px solid rgba(255, 170, 200, 0.35);
+}
+
+.inv-ok .inv-number {
+  color: #ff3b80;
+}
+
+.inv-warning {
+  border: 1px solid rgba(255, 200, 120, 0.45);
+}
+
+.inv-warning .inv-number {
+  color: #e6a100;
+}
+
+.inv-danger {
+  border: 1px solid rgba(255, 90, 120, 0.45);
+}
+
+.inv-danger .inv-number {
+  color: #d73371;
+}
+
+.inventario-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 16px 0;
+}
+
+.movimiento-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.movimiento-entrada {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+
+.movimiento-salida {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #dc2626;
+}
+
+.detalle-text {
+    display: block;
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #334155;
+}
+
+
+
+
+/* responsive */
+@media (max-width: 900px) {
+  .inventario-cards {
+    grid-template-columns: 1fr;
+  }
+}

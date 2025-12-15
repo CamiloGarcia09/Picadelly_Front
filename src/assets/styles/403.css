@@ -1,0 +1,66 @@
+.error403-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #fff7fb;
+  padding-top: 64px;
+}
+
+.error403-card {
+  background: rgba(255, 240, 248, 0.9);
+  border: 1px solid rgba(255, 170, 200, 0.35);
+  box-shadow: 0 8px 28px rgba(196, 61, 105, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 3rem 3.5rem;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 460px;
+}
+
+.error403-icon {
+  color: #ff3b80;
+  filter: drop-shadow(0 4px 10px rgba(255, 50, 130, 0.35));
+  margin-bottom: 1rem;
+}
+
+
+.error403-title {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #d73371;
+  margin: 0;
+  letter-spacing: 0.15em;
+}
+
+.error403-sub {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #b53b74;
+  margin-bottom: 0.5rem;
+}
+
+.error403-desc {
+  font-size: 0.95rem;
+  color: #7a3754;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.error403-btn {
+  display: inline-block;
+  background: #ff3b80;
+  padding: 0.75rem 2rem;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(255, 70, 140, 0.25);
+  transition: 0.2s ease;
+}
+
+.error403-btn:hover {
+  background: #e02c6d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 50, 130, 0.32);
+}

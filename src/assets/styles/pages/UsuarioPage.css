@@ -1,0 +1,163 @@
+
+.usuario-page {
+  padding: 1.5rem;
+}
+
+.usuario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.usuario-page h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  font-weight: 800;
+  color: #e02954;
+  letter-spacing: 0.04em;
+}
+
+.usuario-card {
+  border-radius: 16px !important;
+  padding: 0 !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07) !important;
+  overflow: hidden;
+}
+
+
+.usuario-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.usuario-table thead {
+  background: #f3f3f3;
+}
+
+.usuario-table thead th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #4b4b4b; 
+  border-bottom: 2px solid #e0e0e0;
+  letter-spacing: 0.03em;
+}
+
+
+.usuario-table tbody tr {
+  background: white;
+  transition: 0.2s;
+}
+
+.usuario-table tbody tr:hover {
+  background: #fff1f7;
+}
+
+.usuario-table tbody td {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: #4a2a36;
+  border-bottom: 1px solid #ffe0ec;
+}
+
+.usuario-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+.usuario-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
+.usuario-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.usuario-actions .MuiIconButton-root {
+  padding: 6px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.usuario-actions .MuiIconButton-root:hover {
+  background: #ffe0ee;
+}
+
+
+.role-badge {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.role-admin {
+  background: #ff3b80;
+  color: white;
+}
+
+.role-empleado {
+  background: #ffcfe1;
+  color: #8a2a49;
+}
+
+.MuiDialog-paper {
+  border-radius: 18px !important;
+  padding: 0.6rem 0.8rem;
+}
+
+.MuiDialogTitle-root {
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+  color: #e02954 !important;
+}
+
+.MuiDialogContent-root {
+  padding-top: 1rem !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #e02954 !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: #e02954 !important;
+}
+
+.btn-guardar {
+  background: #e02954 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 0.55rem 1.3rem !important;
+  box-shadow: 0 4px 12px rgba(224, 41, 84, 0.35) !important;
+}
+
+.btn-guardar:hover {
+  background: #ff3b80 !important;
+}
+
+.state-cell {
+  text-align: center;       
+  vertical-align: middle;   
+}
+
+.state-dot {
+  display: inline-block;
+  width: 10px; 
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-activo {
+  background-color: #2ecc71; 
+}
+
+.dot-inactivo {
+  background-color: #e02954;
+}
+
