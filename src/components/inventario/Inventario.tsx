@@ -104,6 +104,7 @@ export const Inventario: React.FC = () => {
                 await updateInsumo(editingInsumo.id, {
                     nombre: form.nombre,
                     tipo: form.tipo,
+                    stockActual:Number(form.stockActual),
                     unidadMedida: form.unidadMedida,
                     stockMinimo: Number(form.stockMinimo),
                     fechaCaducidad: form.fechaCaducidad,
@@ -114,6 +115,7 @@ export const Inventario: React.FC = () => {
                     nombre: form.nombre,
                     tipo: form.tipo,
                     unidadMedida: form.unidadMedida,
+                    stockActual:Number(form.stockActual),
                     stockMinimo: Number(form.stockMinimo),
                     fechaCaducidad: form.fechaCaducidad,
                     imagenURL: form.imagenURL,

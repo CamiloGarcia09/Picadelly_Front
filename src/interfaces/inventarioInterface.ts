@@ -32,6 +32,7 @@ export interface InsumoFormRQ {
     tipo: tipoInsumo;
     unidadMedida: string;
     stockMinimo: number;
+    stockActual:number;
     fechaCaducidad: string;
     imagenURL: string;
 }
