@@ -1,5 +1,5 @@
 import { Add } from "@mui/icons-material";
-import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, MenuItem, TextField } from "@mui/material";
+import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, InputAdornment, MenuItem, TextField } from "@mui/material";
 import { createMovimientoInventario, listInsumos, listMovimientosInventario } from "../../services/inventario/inventario";
 import { useEffect, useState } from "react";
 import { MOVIMIENTO_TIPO, type Insumo, type MovimientoInventarioRS, type MovimientoTipo } from "../../interfaces/inventarioInterface";
@@ -180,7 +180,7 @@ export const MovimientoInventario: React.FC = () => {
                                     </span>
                                 </td>
                                 <td>{i.insumo.nombre}</td>
-                                <td>{i.cantidad} {i.insumo.unidadMedida}</td>
+                                <td>{i.movimiento === "ENTRADA" ? "+" : "-"} {i.cantidad} {i.insumo.unidadMedida}</td>
 
                                 <td>{dayjs(i.fecha).format("DD/MM/YYYY")}</td>
                                 <td>
@@ -245,6 +245,11 @@ export const MovimientoInventario: React.FC = () => {
                         value={form.cantidad}
                         onChange={(e) => handleCantidadChange(e.target.value === "" ? "" : Number(e.target.value))}
                         fullWidth
+                        slotProps={{
+                            input: {
+                                endAdornment: <InputAdornment position="end">{insumos.find(insumo => insumo.id === form.insumoId)?.unidadMedida}</InputAdornment>,
+                            },
+                        }}
                         error={!!cantidadError}
                         helperText={cantidadError}
                     />

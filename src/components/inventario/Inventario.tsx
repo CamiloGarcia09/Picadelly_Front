@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { createInsumo, deleteInsumo, listInsumos, listTipoInsumos, updateInsumo } from "../../services/inventario/inventario";
 import { UNIDADES_MEDIDA, type Insumo, type Tipo, type UnidadMedida } from "../../interfaces/inventarioInterface";
-import { Button, Card, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, InputAdornment, MenuItem, TextField } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, InputAdornment, MenuItem, TextField } from "@mui/material";
 import { Add, Delete, Edit } from "@mui/icons-material";
 import dayjs from "dayjs";
+import CountUp from "react-countup";
 
 export const Inventario: React.FC = () => {
     const [insumos, setInsumos] = useState<Insumo[]>([]);
@@ -87,7 +88,16 @@ export const Inventario: React.FC = () => {
         return diff <= 3 && diff >= 0;
     }).length;
 
-    const bajoStock = insumos.filter(i => Number(i.stockActual) <= Number(i.stockMinimo)).length;
+    const UMBRAL = 3;
+    const bajoStock = insumos.filter(
+        i => Number(i.stockActual) <= Number(i.stockMinimo) + UMBRAL
+    ).length;
+
+    const isBajoStock = (insumo: Insumo) => {
+        return Number(insumo.stockActual) <= Number(insumo.stockMinimo) + UMBRAL;
+    };
+
+
 
     const handleDelete = async (id: string) => {
         try {
@@ -104,7 +114,7 @@ export const Inventario: React.FC = () => {
                 await updateInsumo(editingInsumo.id, {
                     nombre: form.nombre,
                     tipo: form.tipo,
-                    stockActual:Number(form.stockActual),
+                    stockActual: Number(form.stockActual),
                     unidadMedida: form.unidadMedida,
                     stockMinimo: Number(form.stockMinimo),
                     fechaCaducidad: form.fechaCaducidad,
@@ -115,7 +125,7 @@ export const Inventario: React.FC = () => {
                     nombre: form.nombre,
                     tipo: form.tipo,
                     unidadMedida: form.unidadMedida,
-                    stockActual:Number(form.stockActual),
+                    stockActual: Number(form.stockActual),
                     stockMinimo: Number(form.stockMinimo),
                     fechaCaducidad: form.fechaCaducidad,
                     imagenURL: form.imagenURL,
@@ -138,17 +148,17 @@ export const Inventario: React.FC = () => {
 
             <div className="inventario-cards">
                 <div className="inv-card inv-ok">
-                    <span className="inv-number">{disponibles}</span>
+                    <CountUp className="inv-number" end={disponibles} duration={1.5} />
                     <span className="inv-label">Disponibles</span>
                 </div>
 
                 <div className="inv-card inv-warning">
-                    <span className="inv-number">{porCaducar}</span>
+                    <CountUp className="inv-number" end={porCaducar} duration={1.5} />
                     <span className="inv-label">Por caducar</span>
                 </div>
 
                 <div className="inv-card inv-danger">
-                    <span className="inv-number">{bajoStock}</span>
+                    <CountUp className="inv-number" end={bajoStock} duration={1.5} />
                     <span className="inv-label">Bajo stock</span>
                 </div>
             </div>
@@ -184,7 +194,7 @@ export const Inventario: React.FC = () => {
                         <tbody>
                             {insumos.map((i) => (
                                 <tr key={i.id}>
-                                    <td>{i.nombre}</td>
+                                    <td>{isBajoStock(i) ? "⚠️" : ""} {i.nombre}</td>
                                     <td>{i.tipo.nombre}</td>
                                     <td>{dayjs(i.fechaCaducidad).format("DD/MM/YYYY")}</td>
                                     <td>{i.stockActual}  {i.unidadMedida}</td>
