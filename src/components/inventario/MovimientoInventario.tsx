@@ -86,10 +86,13 @@ export const MovimientoInventario: React.FC = () => {
         }
     };
 
-
     const loadInsumos = async () => {
         try {
-            const response = await listInsumos();
+            const params = new URLSearchParams();
+            params.append("page", page.toString());
+            params.append("size", "999");
+             const query = `?${params.toString()}`;
+            const response = await listInsumos(query);
             if (response?.data) setInsumos(response.data);
         } catch (e) {
             console.error("Error cargando insumos", e);

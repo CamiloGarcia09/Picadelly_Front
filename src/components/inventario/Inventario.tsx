@@ -5,6 +5,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, 
 import { Add, Delete, Edit } from "@mui/icons-material";
 import dayjs from "dayjs";
 import CountUp from "react-countup";
+import { PinkPagination } from "../shared/PinkPagination";
 
 export const Inventario: React.FC = () => {
     const [insumos, setInsumos] = useState<Insumo[]>([]);
@@ -12,6 +13,9 @@ export const Inventario: React.FC = () => {
     const [open, setOpen] = useState(false);
     const [editingInsumo, setEditingInsumo] = useState<Insumo | null>(null);
     const [tiposInsumo, setTiposInsumo] = useState<Tipo[]>([]);
+
+    const [page, setPage] = useState<number>(0);
+    const [totalPages, setTotalPages] = useState<number>(0);
 
 
     const [form, setForm] = useState<Insumo>({
@@ -30,8 +34,15 @@ export const Inventario: React.FC = () => {
     const loadInsumos = async () => {
         setLoading(true);
         try {
-            const { data } = await listInsumos();
-            if (data) setInsumos(data);
+            const params = new URLSearchParams();
+            params.append("page", page.toString());
+            params.append("size", "10");
+            const query = `?${params.toString()}`;
+            const { data, totalPages } = await listInsumos(query);
+            if (data) {
+                setInsumos(data)
+                setTotalPages(totalPages)
+            };
         } catch (e) {
             console.error("Error cargando insumos", e);
         }
@@ -39,6 +50,7 @@ export const Inventario: React.FC = () => {
     };
 
     const handleOpen = (insumo?: Insumo) => {
+        loadTiposInsumo();
         if (insumo) {
             setEditingInsumo(insumo);
             setForm({
@@ -140,8 +152,7 @@ export const Inventario: React.FC = () => {
 
     useEffect(() => {
         loadInsumos();
-        loadTiposInsumo();
-    }, []);
+    }, [page]);
 
     return (
         <div className="inventario-container">
@@ -212,6 +223,13 @@ export const Inventario: React.FC = () => {
                         </tbody>
                     </table>
                 )}
+                <PinkPagination
+                    page={page}
+                    count={totalPages}
+                    onChange={(newPage) => {
+                        setPage(newPage);
+                    }}
+                />
             </div>
             <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs">
                 <DialogTitle>

@@ -3,9 +3,9 @@ import type { Insumo, InsumoFormRQ, MovimientoInventarioRQ, MovimientoInventario
 import type { ApiResponse, ApiResponsePage } from "../../shared/interfaces/interfaceServices";
 
 //INSUMOS SERVICES
-export const listInsumos = async () => {
+export const listInsumos = async (query:string) => {
     try {
-        const response = await apiPicadelly.get<ApiResponse<Insumo[]>>("/insumo");
+        const response = await apiPicadelly.get<ApiResponsePage<Insumo[]>>(`/insumo${query}`);
         return response.data;
     } catch (error: any) {
         console.error("Error fetching insumos:", error.response || error);
