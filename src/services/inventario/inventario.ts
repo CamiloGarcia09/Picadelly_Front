@@ -1,6 +1,6 @@
 import { apiPicadelly } from "../../api";
 import type { Insumo, InsumoFormRQ, MovimientoInventarioRQ, MovimientoInventarioRS, Tipo } from "../../interfaces/inventarioInterface";
-import type { ApiResponse } from "../../shared/interfaces/interfaceServices";
+import type { ApiResponse, ApiResponsePage } from "../../shared/interfaces/interfaceServices";
 
 //INSUMOS SERVICES
 export const listInsumos = async () => {
@@ -85,9 +85,9 @@ export const deleteTipoInsumos = async (id: string) => {
 };
 
 //MOVIMIENTOS INVENTARIO SERVICES
-export const listMovimientosInventario = async () => {
+export const listMovimientosInventario = async (query:string) => {
     try {
-        const response = await apiPicadelly.get<ApiResponse<MovimientoInventarioRS[]>>("/movimientoinventario");
+        const response = await apiPicadelly.get<ApiResponsePage<MovimientoInventarioRS[]>>(`/movimientoinventario${query}`);
         return response.data;
     } catch (error: any) { 
         console.error("Error fetching insumos:", error.response || error);

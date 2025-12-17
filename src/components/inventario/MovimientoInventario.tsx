@@ -6,6 +6,7 @@ import { MOVIMIENTO_TIPO, type Insumo, type MovimientoInventarioRS, type Movimie
 import dayjs from "dayjs";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../store";
+import { PinkPagination } from "../shared/PinkPagination";
 
 const DETALLE_SUGERENCIAS: Record<MovimientoTipo, string[]> = {
     ENTRADA: [
@@ -28,13 +29,19 @@ export const MovimientoInventario: React.FC = () => {
     const { user } = useSelector((state: RootState) => state.authUser);
     const [movimientosInventario, setMovimientosInventario] = useState<MovimientoInventarioRS[]>([]);
     const [loading, setLoading] = useState(true);
+    const [page, setPage] = useState<number>(0);
+    const [totalPages, setTotalPages] = useState<number>(0);
 
     const [open, setOpen] = useState(false);
     const [saving, setSaving] = useState(false);
 
     const [insumos, setInsumos] = useState<Insumo[]>([]);
-
     const [cantidadError, setCantidadError] = useState<string>("");
+
+    const [filtroTipo, setFiltroTipo] = useState<MovimientoTipo | "">("");
+    const [filtroInsumo, setFiltroInsumo] = useState<string>("");
+    const [filtroFecha, setFiltroFecha] = useState<string>("");
+
 
     const [form, setForm] = useState<{
         tipoMovimiento: MovimientoTipo | "";
@@ -51,17 +58,34 @@ export const MovimientoInventario: React.FC = () => {
     const insumoSeleccionado = insumos.find(i => i.id === form.insumoId);
     const stockActual = insumoSeleccionado?.stockActual ?? 0;
 
-    const loadMovimientos = async () => {
+    const loadMovimientos = async (
+        page: number = 0,
+        insumoId?: string,
+        tipoMovimiento?: MovimientoTipo,
+        fecha?: string
+    ) => {
         try {
             setLoading(true);
-            const response = await listMovimientosInventario();
-            if (response?.data) setMovimientosInventario(response.data);
+            const params = new URLSearchParams();
+            params.append("page", page.toString());
+            params.append("size", "10");
+            if (insumoId) params.append("insumoId", insumoId);
+            if (tipoMovimiento) params.append("tipoMovimiento", tipoMovimiento);
+            if (fecha) params.append("fecha", fecha);
+            const query = `?${params.toString()}`;
+            const { data, totalPages } = await listMovimientosInventario(query);
+
+            if (data) {
+                setTotalPages(totalPages)
+                setMovimientosInventario(data);
+            }
         } catch (e) {
             console.error("Error cargando movimientos de inventario", e);
         } finally {
             setLoading(false);
         }
     };
+
 
     const loadInsumos = async () => {
         try {
@@ -73,11 +97,21 @@ export const MovimientoInventario: React.FC = () => {
     };
 
     useEffect(() => {
-        loadMovimientos();
-    }, []);
+        loadMovimientos(
+            0,
+            filtroInsumo || undefined,
+            filtroTipo || undefined,
+            filtroFecha || undefined
+        );
+        setPage(0);
+    }, [filtroTipo, filtroInsumo, filtroFecha, page]);
+
+    useEffect(()=>{
+        loadInsumos();
+    },[])
+
 
     const handleOpen = () => {
-        loadInsumos();
         setForm({
             tipoMovimiento: "",
             insumoId: "",
@@ -123,7 +157,7 @@ export const MovimientoInventario: React.FC = () => {
                 }
             );
             setOpen(false);
-            await loadMovimientos();
+            await loadMovimientos(page);
         } catch (e) {
             console.error("Error creando movimiento", e);
         } finally {
@@ -133,14 +167,92 @@ export const MovimientoInventario: React.FC = () => {
 
     return (
         <div>
-            <div className="inventario-actions">
+            <div
+                style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 16,
+                    marginBottom: "1rem",
+                    flexWrap: "wrap",
+                }}
+            >
+                <div
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 12,
+                        flexWrap: "wrap",
+                    }}
+                >
+                    <Button
+                        variant={filtroTipo === MOVIMIENTO_TIPO.ENTRADA ? "contained" : "outlined"}
+                        size="small"
+                        onClick={() =>
+                            setFiltroTipo(
+                                filtroTipo === MOVIMIENTO_TIPO.ENTRADA ? "" : MOVIMIENTO_TIPO.ENTRADA
+                            )
+                        }
+                        sx={{
+                            borderRadius: "14px",
+                            fontWeight: 700,
+                            backgroundColor:
+                                filtroTipo === MOVIMIENTO_TIPO.ENTRADA ? "#16a34a" : "transparent",
+                        }}
+                    >
+                        ⬆ Entradas
+                    </Button>
+                    <Button
+                        variant={filtroTipo === MOVIMIENTO_TIPO.SALIDA ? "contained" : "outlined"}
+                        size="small"
+                        onClick={() =>
+                            setFiltroTipo(
+                                filtroTipo === MOVIMIENTO_TIPO.SALIDA ? "" : MOVIMIENTO_TIPO.SALIDA
+                            )
+                        }
+                        sx={{
+                            borderRadius: "14px",
+                            fontWeight: 700,
+                            backgroundColor:
+                                filtroTipo === MOVIMIENTO_TIPO.SALIDA ? "#dc2626" : "transparent",
+                        }}
+                    >
+                        ⬇ Salidas
+                    </Button>
+                    <TextField
+                        select
+                        size="small"
+                        label="Insumo"
+                        value={filtroInsumo}
+                        onChange={(e) => setFiltroInsumo(e.target.value)}
+                        sx={{ minWidth: 200 }}
+                    >
+                        <MenuItem value="">Todos</MenuItem>
+                        {insumos.map((i) => (
+                            <MenuItem key={i.id} value={i.id}>
+                                {i.nombre}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+
+                    <TextField
+                        type="date"
+                        size="small"
+                        label="Fecha"
+                        InputLabelProps={{ shrink: true }}
+                        value={filtroFecha}
+                        onChange={(e) => setFiltroFecha(e.target.value)}
+                    />
+                </div>
+
                 <Button
                     variant="contained"
                     startIcon={<Add />}
-                    onClick={() => handleOpen()}
+                    onClick={handleOpen}
                     sx={{
                         backgroundColor: "#e02954",
-                        ":hover": { backgroundColor: "#c41f48" }
+                        borderRadius: "14px",
+                        ":hover": { backgroundColor: "#c41f48" },
                     }}
                 >
                     Crear Movimiento
@@ -149,50 +261,58 @@ export const MovimientoInventario: React.FC = () => {
             {loading ? (
                 <p>Cargando movimientos...</p>
             ) : (
-                <table
-                    className="usuario-table"
-                    style={{
-                        width: "100%",
-                        borderCollapse: "collapse"
-                    }}
-                >
-                    <thead>
-                        <tr>
-                            <th>Movimiento</th>
-                            <th>Insumo</th>
-                            <th>Cantidad</th>
-                            <th>Fecha</th>
-                            <th>Detalle</th>
-                            <th>Usuario</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {movimientosInventario.map((i) => (
-                            <tr key={i.id}>
-                                <td>
-                                    <span
-                                        className={`movimiento-badge ${i.movimiento === "ENTRADA"
-                                            ? "movimiento-entrada"
-                                            : "movimiento-salida"
-                                            }`}
-                                    >
-                                        {i.movimiento === "ENTRADA" ? "⬆ Entrada" : "⬇ Salida"}
-                                    </span>
-                                </td>
-                                <td>{i.insumo.nombre}</td>
-                                <td>{i.movimiento === "ENTRADA" ? "+" : "-"} {i.cantidad} {i.insumo.unidadMedida}</td>
-
-                                <td>{dayjs(i.fecha).format("DD/MM/YYYY")}</td>
-                                <td>
-                                    <span className="detalle-text">
-                                        {i.detalle}
-                                    </span>
-                                </td>
-                                <td>{i.usuario.nombre}</td>
+                <>
+                    <table
+                        className="usuario-table"
+                        style={{
+                            width: "100%",
+                            borderCollapse: "collapse"
+                        }}
+                    >
+                        <thead>
+                            <tr>
+                                <th>Movimiento</th>
+                                <th>Insumo</th>
+                                <th>Cantidad</th>
+                                <th>Fecha</th>
+                                <th>Detalle</th>
+                                <th>Usuario</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {movimientosInventario.map((i) => (
+                                <tr key={i.id}>
+                                    <td>
+                                        <span
+                                            className={`movimiento-badge ${i.movimiento === "ENTRADA"
+                                                ? "movimiento-entrada"
+                                                : "movimiento-salida"
+                                                }`}
+                                        >
+                                            {i.movimiento === "ENTRADA" ? "⬆ Entrada" : "⬇ Salida"}
+                                        </span>
+                                    </td>
+                                    <td>{i.insumo.nombre}</td>
+                                    <td>{i.movimiento === "ENTRADA" ? "+" : "-"} {i.cantidad} {i.insumo.unidadMedida}</td>
+                                    <td>{dayjs(i.fecha).format("DD/MM/YYYY")}</td>
+                                    <td>
+                                        <span className="detalle-text">
+                                            {i.detalle}
+                                        </span>
+                                    </td>
+                                    <td>{i.usuario.nombre}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    <PinkPagination
+                        page={page}
+                        count={totalPages}
+                        onChange={(newPage) => {
+                            setPage(newPage);
+                        }}
+                    />
+                </>
             )}
             <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="sm">
                 <DialogTitle>Crear Movimiento de Inventario</DialogTitle>
